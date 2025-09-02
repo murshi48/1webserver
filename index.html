@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My HTML‑Only Website</title>
+  <meta name="description" content="A clean, modern single‑file website built with HTML only (no JavaScript, no external CSS)." />
+  <style>
+    /* ===== Base (still a single HTML file — no external assets, no JS) ===== */
+    :root {
+      --bg: #0f1120;
+      --panel: #151733;
+      --muted: #8f95b2;
+      --text: #e8ebff;
+      --accent: #7c9cff;
+      --accent-2: #2be4ad;
+      --ring: rgba(124,156,255,.35);
+      --radius: 18px;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --maxw: 1120px;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font: 16px/1.6 system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      color: var(--text);
+      background: radial-gradient(1200px 800px at 10% -10%, #1a1d3f, transparent 60%),
+                  radial-gradient(1000px 700px at 110% 10%, #0d2a3a, transparent 60%),
+                  var(--bg);
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; height: auto; display: block; }
+    .container { width: min(100%, var(--maxw)); margin-inline: auto; padding-inline: 20px; }
+
+    /* ===== Header / Nav ===== */
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(15,17,32,.7);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 6px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: .2px; }
+    .brand .logo { width: 34px; height: 34px; border-radius: 9px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); box-shadow: var(--shadow); }
+    .links { display: flex; gap: 18px; }
+    .links a { padding: 8px 12px; border-radius: 999px; opacity: .9; }
+    .links a:hover { background: rgba(255,255,255,.06); opacity: 1; }
+    .cta { padding: 10px 16px; border-radius: 999px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #0b1020; font-weight: 700; box-shadow: var(--shadow); }
+
+    /* ===== Hero ===== */
+    .hero { padding: 80px 0 40px; text-align: center; }
+    .hero h1 { font-size: clamp(28px, 5.5vw, 56px); line-height: 1.05; margin: 10px 0 16px; letter-spacing: .3px; }
+    .hero p { color: var(--muted); margin: 0 auto; width: min(680px, 100%); }
+    .hero .bar { display: inline-flex; align-items: center; gap: 10px; padding: 8px 12px; border: 1px solid rgba(255,255,255,.08); border-radius: 999px; background: rgba(255,255,255,.03); }
+    .hero .badge { font-size: 12px; padding: 4px 8px; border-radius: 999px; background: rgba(124,156,255,.15); border: 1px solid var(--ring); }
+
+    /* ===== Cards / Features ===== */
+    .grid { display: grid; gap: 18px; grid-template-columns: repeat(12, 1fr); }
+    .card {
+      grid-column: span 4;
+      background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: var(--radius);
+      padding: 20px; box-shadow: var(--shadow);
+    }
+    .icon {
+      width: 42px; height: 42px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: var(--shadow);
+    }
+    .card h3 { margin: 12px 0 6px; }
+    .card p { color: var(--muted); margin: 0; }
+
+    /* ===== Showcase / Panel ===== */
+    .panel {
+      margin: 30px 0; padding: 26px; border-radius: var(--radius);
+      background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
+      border: 1px solid rgba(255,255,255,.08);
+      box-shadow: var(--shadow);
+    }
+
+    /* ===== Pricing ===== */
+    .pricing .card { grid-column: span 4; display: grid; gap: 12px; }
+    .price { font-size: 34px; font-weight: 800; }
+    .pill { display: inline-block; padding: 6px 10px; border-radius: 999px; border: 1px solid rgba(255,255,255,.14); color: var(--muted); font-size: 12px; }
+
+    /* ===== CTA / Footer ===== */
+    .big-cta { text-align: center; padding: 34px; border-radius: var(--radius);
+      background: linear-gradient(120deg, rgba(124,156,255,.2), rgba(43,228,173,.18)); border: 1px solid var(--ring);
+    }
+    footer { color: #b9c0e0; opacity: .85; padding: 40px 0; text-align: center; }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 900px) {
+      .card, .pricing .card { grid-column: span 6; }
+      .links { display: none; }
+    }
+    @media (max-width: 580px) {
+      .card, .pricing .card { grid-column: span 12; }
+      .hero { padding-top: 52px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- ===== Header ===== -->
+  <header>
+    <div class="container nav" role="navigation" aria-label="Main">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <a href="#home" class="site-name">Acme</a>
+      </div>
+      <nav class="links" aria-label="Sections">
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="cta" href="#contact">Get Started</a>
+    </div>
+  </header>
+
+  <main id="home" class="container">
+    <!-- ===== Hero ===== -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="bar"><span class="badge">No JS</span><span class="badge">Single file</span><span class="badge">Responsive</span></div>
+      <h1 id="hero-title">Build a modern site with just <em>HTML</em></h1>
+      <p>Clean, fast, and portable. This template uses zero JavaScript and no external CSS — everything is in one tidy HTML file that you can drop onto any server.</p>
+    </section>
+
+    <!-- ===== Features ===== -->
+    <section id="features" class="grid" aria-label="Key features">
+      <article class="card">
+        <div class="icon" aria-hidden="true"></div>
+        <h3>Simple</h3>
+        <p>One file. Easy to edit, host, and version‑control.</p>
+      </article>
+      <article class="card">
+        <div class="icon" aria-hidden="true"></div>
+        <h3>Accessible</h3>
+        <p>Semantic tags, proper labels, and high contrast by default.</p>
+      </article>
+      <article class="card">
+        <div class="icon" aria-hidden="true"></div>
+        <h3>Responsive</h3>
+        <p>Works on phones, tablets, and desktops with fluid layout.</p>
+      </article>
+    </section>
+
+    <!-- ===== Showcase ===== -->
+    <section class="panel" aria-labelledby="showcase-title">
+      <h2 id="showcase-title">Showcase</h2>
+      <p style="color: var(--muted); margin-top: 6px;">Drop in a product screenshot or an image here. Replace this paragraph with your own content.</p>
+      <figure style="margin: 18px 0 0;">
+        <img src="https://picsum.photos/1200/600" alt="Placeholder abstract image" />
+        <figcaption style="color: var(--muted); font-size: 14px; margin-top: 8px;">A sample hero image (public placeholder).</figcaption>
+      </figure>
+    </section>
+
+    <!-- ===== Pricing ===== -->
+    <section id="pricing" class="pricing grid" aria-label="Pricing plans">
+      <article class="card">
+        <span class="pill">Starter</span>
+        <h3>For personal projects</h3>
+        <p class="price">Free</p>
+        <p class="">Basic features to get going quickly.</p>
+        <p><a class="cta" href="#contact">Choose Starter</a></p>
+      </article>
+      <article class="card">
+        <span class="pill">Pro</span>
+        <h3>For small teams</h3>
+        <p class="price">$12<span style="font-size:16px; font-weight:600;">/mo</span></p>
+        <p>Everything in Starter plus extras.</p>
+        <p><a class="cta" href="#contact">Choose Pro</a></p>
+      </article>
+      <article class="card">
+        <span class="pill">Business</span>
+        <h3>For growing orgs</h3>
+        <p class="price">$29<span style="font-size:16px; font-weight:600;">/mo</span></p>
+        <p>Advanced features and priority support.</p>
+        <p><a class="cta" href="#contact">Choose Business</a></p>
+      </article>
+    </section>
+
+    <!-- ===== FAQ ===== -->
+    <section id="faq" class="panel" aria-label="Frequently asked questions">
+      <h2>FAQ</h2>
+      <details>
+        <summary>Is this really HTML‑only?</summary>
+        <p>Yes. It’s a single <code>.html</code> file with an internal <code>&lt;style&gt;</code> block, and no JavaScript.</p>
+      </details>
+      <details>
+        <summary>How do I deploy it?</summary>
+        <p>Upload the file to any static host (S3 + CloudFront, Apache/Nginx, GitHub Pages, Netlify). Done.</p>
+      </details>
+      <details>
+        <summary>Can I customize colors and fonts?</summary>
+        <p>Change the <code>:root</code> CSS variables near the top for instant theme tweaks.</p>
+      </details>
+    </section>
+
+    <!-- ===== Contact / CTA ===== -->
+    <section id="contact" class="big-cta" aria-labelledby="contact-title">
+      <h2 id="contact-title">Ready to launch?</h2>
+      <p style="margin: 6px 0 18px; color: #101633;">
+        Swap in your logo and links, then deploy anywhere in minutes.
+      </p>
+      <a class="cta" href="mailto:hello@example.com">Contact Us</a>
+    </section>
+
+    <footer>
+      <p>© <span id="year">2025</span> Acme. Built with ❤ using only HTML & CSS.</p>
+    </footer>
+  </main>
+</body>
+</html>
